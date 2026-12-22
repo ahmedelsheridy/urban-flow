@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Urban Flow</title>
+<meta name="claude:search" content="One continuous scrolling page presenting an architecture and urban design project. Drawings assemble, maps zoom, long sections glide sideways and photos fill the screen while a maroon scooter lane draws itself down the page. It covers campus analysis, user stories, Redefined Journey, Between the Courts, Beyond the Path, materials and renders. White ground with maroon and sand accents.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Tinos:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--m:#6b2427;--s:#f3dc93;--ink:#2b1b1b;--g:clamp(28px,6vw,96px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:#fff;overflow-x:clip}
+body{font:400 17px/1.55 "DM Sans",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+#lane{position:fixed;inset:0 auto auto 0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
+h1,h2{font-family:Tinos,"Times New Roman",serif;font-weight:700;color:var(--m);text-transform:uppercase;line-height:1;text-wrap:balance}
+h2{font-size:clamp(36px,6.4vw,92px)}h2 i{font-style:normal;color:var(--ink);text-transform:none}h2 small{font-size:.4em;white-space:nowrap}
+h3{font-size:clamp(21px,2vw,28px);line-height:1.2;font-weight:700;color:var(--m)}
+.lead{font-size:clamp(18px,1.7vw,24px);max-width:34em;margin-top:24px}
+ul,ol{list-style:none}
+section{position:relative}
+.wrap{padding-inline:var(--g);max-width:1500px;margin-inline:auto;padding-block:clamp(70px,12vh,150px)}
+.w{display:block;height:22vh;height:22lvh}.quotes .w,.story .w,#stories>.w:last-child{height:0}
+.im,.st{position:relative;width:100%}
+.im canvas,.st canvas{position:absolute;display:block}
+.im canvas{inset:0;width:100%;height:100%;object-fit:cover}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.dark{color:#f1e7df}.dark h2,.dark h3{color:#fff}
+body.m .pin,body.m .hold,body.m .card,body.m .hub>.st{position:relative!important;top:0!important}
+/* opening */
+.hero{height:190svh}.hero .pin{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding-inline:var(--g)}
+h1{font-size:clamp(72px,14.5vw,230px);line-height:.86}
+#axon{width:min(100%,41svh);justify-self:center}
+#cue{position:absolute;left:var(--g);bottom:32px;font-weight:700;color:var(--m)}
+.model{max-width:1100px;margin:auto}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px) clamp(60px,10vw,170px);padding-top:80px}
+.quotes blockquote:nth-of-type(even){margin-top:120px}
+.quotes .im{width:min(100%,300px)}
+.quotes p{font-size:clamp(19px,2.1vw,30px);line-height:1.3;margin-top:20px;font-weight:500;color:var(--m)}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center;padding-top:0}
+/* sideways drawings */
+.pan>.pin{display:flex;flex-direction:column;justify-content:center;gap:3vh}
+.pan h2,.pan h3{padding-inline:var(--g)}
+.strip{flex:none;will-change:transform;margin-left:var(--g)}
+.pan.still>.pin{position:relative;height:auto;padding-block:8vh}
+.sh{display:flex;justify-content:space-between;align-items:center;padding-right:var(--g)}.sh .im{width:min(26vw,24vh)}
+/* stories */
+.story{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,5vw,90px);padding-bottom:16vh}
+.story header{grid-column:1/-1;padding-bottom:7vh;text-align:center;background:#fff;justify-self:center;padding-inline:30px}
+.story header h3{font:700 clamp(36px,5.4vw,76px)/1 Tinos,"Times New Roman",serif}.story header p{font-size:22px;font-weight:700;color:var(--m);margin-top:8px}
+.story .w{grid-column:1/-1}
+.story figure{grid-column:1;margin-bottom:-7vw}.story figure.p1{grid-column:2}
+.story figure:last-child{margin-bottom:0}
+figcaption{padding-top:14px;max-width:26em}figcaption b{display:block;font-size:30px;line-height:1.1;color:var(--m)}
+.finds{display:grid;grid-template-columns:1fr 1fr;gap:clamp(50px,8vw,120px);padding-top:9vh;align-items:center}
+.c12{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3.4vw,54px)}.c8{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);padding-top:6vh}
+.pop0{position:relative}.pop0 span{position:absolute;left:2%;top:2%;width:clamp(30px,3vw,44px);aspect-ratio:1;border-radius:50%;background:var(--m);color:#fff;font-weight:700;display:grid;place-items:center}
+/* full photos */
+.title{position:relative;overflow:hidden}
+.title{display:flex;flex-direction:column}.title .im{order:2}.title h2{position:relative;z-index:1;margin:6vh 0 -.22em;text-align:center;font-size:clamp(28px,8.1vw,150px);white-space:nowrap}
+.title.big h2{position:absolute;margin:0;color:#fff;text-align:left;left:var(--g);top:auto;bottom:9%;white-space:normal}
+.title.big::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#1009)}.title.big h2{z-index:1}
+.fb{height:min(68vw,108svh);overflow:hidden}.fb canvas{will-change:transform}
+.zoom{height:240svh}.zoom .st{position:absolute;left:0;top:0;transform-origin:0 0;width:1000px}
+.wide{padding:10vh 0}
+.hub{display:grid;grid-template-columns:1fr 1.1fr;gap:8vw;align-items:center}
+.hub>.st{position:sticky;top:8svh;align-self:start;width:min(100%,50svh);justify-self:center}
+.hub li{display:flex;gap:28px;align-items:center;padding:3vh 0}.hub li .im{flex:0 0 clamp(96px,13vw,190px)}.hub li p{font-size:clamp(18px,1.7vw,24px);font-weight:500}
+.app{display:grid;gap:10vh}
+.card{position:sticky;top:0;height:100svh;overflow:hidden;background:#17110e}
+.card .im{height:100%}.card::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#120a08d9)}
+.card h3{position:absolute;z-index:1;left:var(--g);bottom:7%;color:#fff;font:700 clamp(36px,6.4vw,92px)/1 Tinos,"Times New Roman",serif}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:7vh}dt{font-size:clamp(30px,3.4vw,50px);font-weight:700;color:var(--m);line-height:1.1;white-space:nowrap}dd b{display:block;margin-top:6px}
+.wrap>.im{margin-top:8vh}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:7vw}.hold{position:sticky;top:6svh;align-self:start}
+.plan h2{font-size:clamp(30px,3.6vw,60px)}.plan ol{padding-top:8vh}.plan li{display:grid;grid-template-columns:5em 1fr;padding-block:5vh}.plan li b{color:var(--m)}
+.aer{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw}.aer .hold{top:14svh}.map{position:relative;transition:transform .9s cubic-bezier(.3,.7,.2,1)}.aer .hold{overflow:hidden;border-radius:4px;background:#fff}
+.map b{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--m);color:#fff;font-size:15px;display:grid;place-items:center;border:2px solid #fff;transition:transform .5s,background .5s,color .5s}.map b.on{background:var(--s);color:var(--m);transform:scale(1.35)}
+.aer li{min-height:74svh;display:grid;align-content:center;gap:22px;opacity:.28;transition:opacity .5s}.aer li.on{opacity:1}.aer li .im{width:min(100%,46svh)}.aer em{font-style:normal;font-weight:700}
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:5vh 5vw;padding-bottom:10vh}
+.duo{display:grid;grid-template-columns:1.7fr 1fr;gap:5vw;align-items:end;margin-bottom:14vh}.duo.f{grid-template-columns:1fr 1.7fr}.duo.f .im{order:2}.duo h3{margin-bottom:10px;font-size:clamp(24px,2.8vw,40px)}
+#node .wrap{padding-block:26vh}.dark:not(#node)>.wrap{padding-bottom:24vh}
+.wideplan{grid-template-columns:1.25fr 1fr}.wideplan .hold{top:2svh}.wideplan .st{width:min(100%,68svh);margin:auto}
+.flowplan{padding:8vh 0 4vh}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9vh 4vw;padding-top:9vh}.steps li{display:grid;grid-template-rows:clamp(100px,13vw,190px) auto 1fr;text-align:center;gap:10px}.steps .im{height:100%;aspect-ratio:auto!important}.steps canvas{object-fit:contain}
+.mats{display:grid;grid-template-columns:repeat(3,1fr);gap:8vh 4vw;padding-top:8vh}.mats h3{margin-top:16px}
+.obj{display:grid;grid-template-columns:2.4fr 1fr;gap:5vw;align-items:center;margin-bottom:16vh}.obj.f{grid-template-columns:1fr 2.4fr}.obj.f>.im{order:2}.obj h3{font-size:clamp(26px,3vw,44px);margin-bottom:20px}.obj li{display:flex;align-items:center;gap:18px;padding:8px 0;font-weight:500}.obj li .im{flex:0 0 84px}
+.g{padding:clamp(12px,2vw,28px);display:grid;gap:clamp(12px,2vw,28px)}.row{display:flex;gap:clamp(12px,2vw,28px)}
+/* menu */
+#open{position:fixed;right:18px;top:16px;z-index:5;min-height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--m);color:#fff;font:700 15px "DM Sans",sans-serif;cursor:pointer}
+dialog{border:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--m);overflow:auto}
+dialog nav{min-height:100%;display:grid;align-content:center;padding:70px var(--g) 30px}
+dialog a{color:#fff;text-decoration:none;font:700 clamp(25px,5.6vh,50px)/1.05 Tinos,"Times New Roman",serif;padding:7px 0}dialog a:hover{color:var(--s)}
+#close{position:fixed;right:18px;top:16px;min-height:44px;padding:0 20px;border-radius:22px;border:0;background:#fff;color:var(--m);font:700 15px "DM Sans",sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px}
+@media(max-width:760px){
+.hero .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:76px;justify-items:center}h1{justify-self:start;font-size:21vw}#axon{width:min(74vw,29svh)}#cue{bottom:18px}
+.quotes{gap:44px 26px;padding-top:40px}.quotes blockquote:nth-of-type(even){margin-top:60px}
+.four{gap:44px}.four,.finds,.duo,.duo.f,.obj,.obj.f{grid-template-columns:1fr}.duo.f .im,.obj.f>.im{order:0}
+.story{column-gap:0}.story figure{width:86%;grid-column:1/-1;margin-bottom:34px}.story figure.p1{grid-column:1/-1;justify-self:end}figcaption{background:#fffffff0;padding-bottom:4px}
+.c12{grid-template-columns:repeat(3,1fr)}.hub{grid-template-columns:34vw 1fr;gap:20px}.hub li{display:block}.hub li .im{width:110px;margin-bottom:10px}
+.card{height:78svh}.fb{height:auto}.title.big .fb,#renders>.fb{height:70svh}
+.nums{grid-template-columns:1fr 1fr}.plan,.wideplan,.aer{grid-template-columns:1fr}.hold{position:relative;top:0}
+.aer .hold{position:sticky;top:0;z-index:2;margin-inline:calc(var(--g)*-1)}.aer li{min-height:62svh}.aer li .im{width:46vw}
+.six,.steps,.mats{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap}.row .im{flex:1 0 100%!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="lane" aria-hidden="true"></canvas>
+<button id="open" aria-haspopup="dialog">Menu</button>
+<dialog id="menu" aria-label="Menu"><button id="close">Close</button><nav><a href="#top">Urban Flow</a><a href="#designed">Designed vs actual</a><a href="#stories">User stories</a><a href="#workshop">Workshop findings</a><a href="#redefined">Redefined Journey</a><a href="#courts">Between the Courts</a><a href="#node">The East Gate Node</a><a href="#route">The route</a><a href="#beyond">Beyond the Path</a><a href="#making">Production process</a><a href="#renders">Renders</a></nav></dialog>
+
+<main>
+<section id="top" data-bg="#ffffff"><div class="hero"><div class="pin"><h1>Urban<br>Flow</h1><div class="st" data-s="1" data-r="70,12,312,692" data-e="0-15,18" data-ax="1:190,16:100,3:0,0:-90,2:-200,18:-310" id="axon"></div><p id="cue">Scroll</p></div></div></section>
+<section id="campus" data-bg="#ffffff" class="wrap"><i class="w" data-x="94"></i><div class="model"><div class="st" data-s="1" data-r="505,255,366,250" data-e="20-27" ></div></div><i class="w" data-x="50"></i><div class="quotes"><blockquote><div class="im pop" data-i="27" data-c="0,0,1,.71" style="aspect-ratio:1"></div><p class="rv">‘It’s a long, sunny walk from Gate 5 Parking to C Building.’</p></blockquote><blockquote><div class="im pop" data-i="24" data-c=".06,0,.87,.71" style="aspect-ratio:1"></div><p class="rv">‘I have to wait forever for the golf cart because it’s too far and sunny to walk to the admission office.’</p></blockquote><blockquote><div class="im pop" data-i="28" data-c="0,0,1,.74" style="aspect-ratio:1"></div><p class="rv">‘I have to run from the B building to catch the bus on time.’</p></blockquote><blockquote><div class="im pop" data-i="29" data-c=".01,.215,.99,.74" style="aspect-ratio:1"></div><p class="rv">‘My Production class is far from B Building, so I often miss attendance.’</p></blockquote><blockquote><div class="im pop" data-i="30" data-c="0,.226,1,.67" style="aspect-ratio:1"></div><p class="rv">‘I usually stay in the A Building because walking elsewhere is exhausting.’</p></blockquote><blockquote><div class="im pop" data-i="25" data-c="0,.24,1,.76" style="aspect-ratio:1"></div><p class="rv">‘There are no shaded shortcuts between Gate 1 and the D building.’</p></blockquote><blockquote><div class="im pop" data-i="26" data-c="0,.235,1,.765" style="aspect-ratio:1"></div><p class="rv">‘The trees around B Building were cut, so there is no shade anymore.’</p></blockquote></div></section>
+<section id="designed" data-bg="#ffffff"><i class="w" data-x="3"></i><div class="wrap"><h2 class="rv">Designed <i>vs</i> actual</h2></div>
+<div class="wrap four"><div class="st" data-s="2" data-r="105,120,362,254" data-e="0-2" ></div><div class="st" data-s="2" data-r="574,87,266,286" data-e="5-7" ></div><div class="st" data-s="2" data-r="74,403,393,250" data-e="8-10" ></div><div class="st" data-s="2" data-r="559,380,373,285" data-e="3-4" ></div></div><i class="w" data-x="97"></i>
+<div class="pan " data-h="0.78"><div class="pin"><div class="strip"><div class="st" data-s="3" data-r="-1,80,2012,556" ></div></div></div></div></section>
+<section id="stories" data-bg="#ffffff" class="wrap"><i class="w" data-x="3"></i><div class="story"><header class="rv"><h3>Bus user</h3><p>Student</p></header><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="47" data-c="0.07094,0.03265,0.19145,0.15357"></div><figcaption class="rv"><b>7:45</b> The bus drops her on the track by the football field, and she follows the fenced walkway beside it.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="47" data-c="0.26325,0.14268,0.17949,0.20314"></div><figcaption class="rv"><b>7:48</b> At the bus gate she passes through the security shelter, the only covered stop on her way in.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="47" data-c="0.07094,0.28295,0.19231,0.20919"></div><figcaption class="rv"><b>7:52</b> She passes the café beside D, but every shaded seat is already taken.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="47" data-c="0.27009,0.54655,0.17350,0.12213"></div><figcaption class="rv"><b>7:56</b> By A the campus opens into a wide asphalt yard: no shade, no path, nowhere to stop.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="47" data-c="0.07094,0.58283,0.17436,0.20798"></div><figcaption class="rv"><b>7:59</b> She walks down the road past the Social Hub, sharing it with cars and other students.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="47" data-c="0.24615,0.71826,0.19829,0.20798"></div><figcaption class="rv"><b>8:02</b> She finally reaches entrance H1 of B, almost twenty minutes after leaving the bus.</figcaption></figure></div><div class="story"><header class="rv"><h3>Car user</h3><p>Professor</p></header><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="47" data-c="0.53333,0.00363,0.18803,0.20919"></div><figcaption class="rv"><b>8:00</b> He parks next to D and walks out between the planters.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="47" data-c="0.72222,0.17533,0.20940,0.22007"></div><figcaption class="rv"><b>8:03</b> He passes D through the student crowd. There is no separate route for staff.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="47" data-c="0.53504,0.39903,0.18376,0.13906"></div><figcaption class="rv"><b>8:06</b> At the GUC sign he crosses an open road with no crossing and no shade.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="47" data-c="0.71966,0.52237,0.20940,0.21161"></div><figcaption class="rv"><b>8:10</b> Past the Social Hub, students crowd the few umbrellas in front of C.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="47" data-c="0.53675,0.72551,0.20855,0.21765"></div><figcaption class="rv"><b>8:12</b> He arrives at the C courtyard, about twelve minutes after parking.</figcaption></figure></div><div class="story"><header class="rv"><h3>Bus user</h3><p>Worker</p></header><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.19145,0.00363,0.12137,0.14510"></div><figcaption class="rv"><b>7:00</b> The staff bus drops him on the track by the football field, and he follows the fenced walkway in with everyone else.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="48" data-c="0.31368,0.08706,0.13846,0.10883"></div><figcaption class="rv"><b>7:05</b> He walks the long, empty sidewalk along D. There is no service route for staff who come on foot.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.19145,0.19952,0.12137,0.13664"></div><figcaption class="rv"><b>7:08</b> At the end of D a metal barrier closes the road, and he keeps to the narrow edge.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="48" data-c="0.33077,0.28416,0.12137,0.13785"></div><figcaption class="rv"><b>7:11</b> Where the construction hoarding begins, his route squeezes between the hoarding and the sports courts.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.19145,0.38452,0.12137,0.14148"></div><figcaption class="rv"><b>7:14</b> He turns into the planting area, where the trees and plants for the campus are grown.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="48" data-c="0.31368,0.46796,0.13846,0.14268"></div><figcaption class="rv"><b>7:16</b> All workers gather in the planting area and meet there throughout the day.</figcaption></figure></div><div class="story"><header class="rv"><h3>Car and public transport</h3><p>Student</p></header><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.48376,0.04353,0.13846,0.14631"></div><figcaption class="rv"><b>8:15</b> She arrives at campus and begins her morning, but the entrance offers little shade from the sun.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="48" data-c="0.62393,0.10399,0.13077,0.17291"></div><figcaption class="rv"><b>8:20</b> She crosses through the garden to reach her building faster, since there is no clear pedestrian path.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.48462,0.23216,0.11624,0.16808"></div><figcaption class="rv"><b>8:25</b> She continues toward her building with her umbrella, looking for relief from the sun along the way.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="48" data-c="0.62222,0.32890,0.13248,0.15961"></div><figcaption class="rv"><b>8:30</b> She arrives at her lecture building, but the space outside offers little reason to stop, sit, or gather.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.48547,0.44982,0.13504,0.12334"></div><figcaption class="rv"><b>10:00</b> After the lecture, she comes outside to relax, but the shaded seats are already occupied while the sunny ones remain empty.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="48" data-c="0.61197,0.54655,0.14274,0.14631"></div><figcaption class="rv"><b>10:15</b> With nowhere comfortable to sit, she spends her break playing tennis with her colleague.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.48547,0.64450,0.10427,0.11608"></div><figcaption class="rv"><b>11:00</b> She makes her way across campus to her next lecture.</figcaption></figure><i class="w" data-x="50"></i><figure class="p1"><div class="im rise" data-i="48" data-c="0.59145,0.74002,0.16068,0.12817"></div><figcaption class="rv"><b>12:45</b> After class, she finds a bench under a tree where she can finally sit, rest, and catch up with her friend.</figcaption></figure><i class="w" data-x="50"></i><figure class="p0"><div class="im rise" data-i="48" data-c="0.48462,0.83071,0.14615,0.12696"></div><figcaption class="rv"><b>1:15</b> She heads to the food trucks for lunch with her friends, but there is little seating around the area.</figcaption></figure></div><i class="w" data-x="50"></i></section>
+<section id="workshop" data-bg="#ffffff"><i class="w" data-x="97"></i><div class="wrap"><h2 class="rv">Workshop findings</h2><div class="finds"><div class="st" data-s="20" data-r="85,24,330,192" data-e="0" ></div><div class="st" data-s="20" data-r="438,24,384,240" data-e="3" ></div><div class="st" data-s="20" data-r="86,265,330,162" data-e="1" ></div><div class="st" data-s="20" data-r="456,245,374,204" data-e="2" ></div><div class="st" data-s="20" data-r="90,535,276,175" data-e="4" ></div><div class="st" data-s="20" data-r="463,522,365,170" data-e="5" ></div></div></div><i class="w" data-x="3"></i>
+<div class="wrap"><div class="c12"><div class="pop0"><div class="im pop" data-i="70"></div><span>1</span></div><div class="pop0"><div class="im pop" data-i="67"></div><span>2</span></div><div class="pop0"><div class="im pop" data-i="65"></div><span>3</span></div><div class="pop0"><div class="im pop" data-i="86"></div><span>4</span></div><div class="pop0"><div class="im pop" data-i="73"></div><span>5</span></div><div class="pop0"><div class="im pop" data-i="68"></div><span>6</span></div><div class="pop0"><div class="im pop" data-i="72"></div><span>7</span></div><div class="pop0"><div class="im pop" data-i="71"></div><span>8</span></div><div class="pop0"><div class="im pop" data-i="69"></div><span>9</span></div><div class="pop0"><div class="im pop" data-i="66"></div><span>10</span></div><div class="pop0"><div class="im pop" data-i="63"></div><span>11</span></div><div class="pop0"><div class="im pop" data-i="74"></div><span>12</span></div></div></div><i class="w" data-x="97"></i></section>
+<section id="redefined" data-bg="#ffffff"><div class="title"><div class="im fb" data-i="88"></div><h2>Redefined Journey</h2></div><i class="w" data-x="3"></i>
+<div class="zoom"><div class="pin"><div class="st" data-s="29" data-r="-90,-321,1414,1377" data-e="0"></div><div class="st" data-s="29" data-r="0,0,1115,707" data-e="3"></div></div></div>
+<div class="pan " data-h="0.6"><div class="pin"><h3>Section A</h3><div class="strip"><div class="st" data-s="30" data-r="-2,140,1004,200" data-e="0-13" ></div></div></div></div><div class="pan " data-h="0.6"><div class="pin"><h3>Section B</h3><div class="strip"><div class="st" data-s="30" data-r="-12,432,1004,200" data-e="14-31" ></div></div></div></div>
+<div class="wide"><div class="st" data-s="32" data-r="0,20,1000,634" data-e="0" ></div></div><i class="w" data-x="97"></i>
+<div class="wrap hub"><div class="st" data-s="33" data-r="355,15,335,565" data-e="0-4" data-ax="4:75,3:0,2:-60,1:-150"></div><ul><li><div class="im pop" data-i="141"></div><p class="rv">Steel support frame for the solar panels</p></li><li><div class="im pop" data-i="145"></div><p class="rv">Solar panels connected to the Solar City</p></li><li><div class="im pop" data-i="140"></div><p class="rv">Charging sockets integrated into the timber panel</p></li><li><div class="im pop" data-i="139"></div><p class="rv">Reclaimed timber ribs from architecture models</p></li><li><div class="im pop" data-i="147"></div><p class="rv">Steel scooter docking rail with integrated charging</p></li></ul></div><i class="w" data-x="3"></i>
+<div class="pan " data-h="0.8"><div class="pin"><div class="strip"><div class="st" data-s="34" data-r="-2,25,1004,615" ></div></div></div></div>
+<div class="wrap app"><div class="st" data-s="35" data-r="130,10,756,285" data-e="6-11" ></div><div class="st" data-s="35" data-r="130,345,728,335" data-e="0-5" ></div></div>
+<div class="stack"><section class="card"><div class="im cover" data-i="220"></div><h3>The scooter hub</h3></section><section class="card"><div class="im cover" data-i="221"></div><h3>Shade & steps</h3></section><section class="card"><div class="im cover" data-i="222"></div><h3>The street edge</h3></section><section class="card"><div class="im cover" data-i="223"></div><h3>The timber crate plaza</h3></section></div></section>
+<section id="courts" data-bg="#ffffff"><div class="title big"><div class="im fb" data-i="239"></div><h2>Between<br>the Courts</h2></div>
+<div class="wrap"><i class="w" data-x="97"></i><h2 class="rv">Give every speed its own space</h2><p class="lead rv">One unbroken 1.8 m maroon scooter lane separates scooters from pedestrians and cars. Between the courts, shade breaks into rhythmic pockets woven around existing palms, keeping a 2.7–3.0 m clear walking spine while anchoring the East Gate with tilted solar hubs.</p><div class="im rise" data-i="246"></div>
+<dl class="nums"><div class="rv"><dt>1.8 m</dt><dd><b>Dedicated lane</b> Unbroken maroon track with crisp white edges along the road curb.</dd></div><div class="rv"><dt>28° S</dt><dd><b>Solar PV tilt</b> Roofs angled south for Cairo’s ~60° equinox noon sun, shading docks and benches.</dd></div><div class="rv"><dt>16 sails</dt><dd><b>Shade pockets</b> Overlapping fabric triangles calibrated to cast midday shadows.</dd></div><div class="rv"><dt>2.7–3.0 m</dt><dd><b>Clear spine</b> 8 alternating moments step into planting edges to keep movement fluid.</dd></div></dl></div><i class="w" data-x="3"></i>
+<div class="wrap plan"><div class="hold"><div class="im " data-i="262"></div></div><div><h2 class="rv">Master plan <small>1:500</small></h2><ol><li class="rv"><b>01</b><div><h3>Bus Pickup</h3>Main Solar Hub and kiosk at campus arrival.</div></li><li class="rv"><b>02–05</b><div><h3>East Road Spine</h3>Continuous scooter lane under trees, Secondary Hub (4), and lane split (5).</div></li><li class="rv"><b>06</b><div><h3>East Gate Node</h3>Two south-tilted Solar Hubs, raised hex-paver crossing and kiosk.</div></li><li class="rv"><b>07–09</b><div><h3>Palm Promenade</h3>Seating under sails, palm ring seat, ping-pong and Kiosk Square.</div></li><li class="rv"><b>10–12</b><div><h3>Car-Park Path</h3>West stairs stepping down along the car park to the road.</div></li></ol></div></div>
+<div class="pan " data-h="0.72"><div class="pin"><h3>Promenade and East Gate Node, plan 1:200</h3><div class="strip"><div class="im " data-i="288"></div></div></div></div><i class="w" data-x="97"></i>
+<div class="wrap aer" id="site"><div class="hold"><div class="map"><div class="im " data-i="294"></div><b style="left:86.6%;top:75.5%">1</b><b style="left:87.5%;top:39.3%">2</b><b style="left:61.9%;top:27.3%">3</b><b style="left:46.5%;top:24.2%">4</b><b style="left:38.5%;top:24.9%">5</b><b style="left:29.3%;top:28.8%">6</b></div></div><ul><li><div class="im " data-i="315"></div><div><h3>Main Hub</h3><em>Bus pickup, route start</em><p>Tilted solar canopy with timber kiosk, lane-side charging docks, and shaded seating at campus bus arrival.</p></div></li><li><div class="im " data-i="329"></div><div><h3>Secondary Hub</h3><em>Mid-route pickup</em><p>Compact solar docking module along the scooter lane for quick mid-route pick-up and drop-off.</p></div></li><li><div class="im " data-i="340"></div><div><h3>East Gate Hubs</h3><em>2 solar hubs and crossing</em><p>Paired solar hubs with lane-side docks, a 1.5 m clear aisle, and shaded back benches opposite the raised crossing.</p></div></li><li><div class="im " data-i="351"></div><div><h3>Seating</h3><em>Triangular sails and ring seat</em><p>Overlapping fabric sails on maroon supports calibrated to midday sun over court-side benches and the palm ring seat.</p></div></li><li><div class="im " data-i="362"></div><div><h3>Ping-Pong</h3><em>Active promenade zone</em><p>Two outdoor concrete ping-pong tables and a stretch zone woven between palm beds, keeping a clear spine.</p></div></li><li><div class="im " data-i="374"></div><div><h3>Kiosk Square</h3><em>West entry plaza</em><p>A kiosk with high tables under sails anchoring the plaza before the steps down.</p></div></li></ul></div><i class="w" data-x="3"></i></section>
+<section id="node" data-bg="#6b2427" class="dark"><div class="wrap"><h2 class="rv">The East Gate Node</h2><p class="lead rv">Where the scooter lane meets the palm promenade: solar hubs, a raised hex-paver crossing, a snacks kiosk, and triangular shade sails.</p></div><i class="w" data-x="97"></i></section>
+<section data-bg="#141312" class="dark"><div class="im fb" data-i="398"></div><div class="wrap"><ol class="six"><li class="rv"><h3>Ride in</h3>Unbroken scooter lane on street side</li><li class="rv"><h3>Dock and charge</h3>Lane-side docks under solar roofs</li><li class="rv"><h3>Rest</h3>Shaded benches and palm ring seat</li><li class="rv"><h3>Cross</h3>Raised hex-paver priority crossing</li><li class="rv"><h3>Refuel</h3>Snacks and drinks kiosk at hedge</li><li class="rv"><h3>Play</h3>Ping-pong and steps under sails</li></ol><i class="w" data-x="3"></i>
+<div class="duo"><div class="im rise" data-i="430"></div><div class="rv"><h3>Solar hubs</h3><p>Paired solar canopies aligned along the outer maroon scooter lane with docks facing the curb and benches tucked behind. Tilted 28° south toward Cairo’s midday sun, they project shade directly over docks and seating.</p></div></div><i class="w" data-x="97"></i>
+<div class="duo f"><div class="im rise" data-i="434"></div><div class="rv"><h3>Inside the hub</h3><p>View from the sidewalk: solar roof overhang keeps both scooters and seated students in cool shade looking out toward the kiosk.</p></div></div><i class="w" data-x="3"></i>
+<div class="duo"><div class="im rise" data-i="448"></div><div class="rv"><h3>Seating under sails</h3><p>Wood and metal benches grouped beneath overlapping fabric sails with the circular palm ring seat anchoring the plaza edge.</p></div></div><i class="w" data-x="97"></i>
+<div class="duo f"><div class="im rise" data-i="451"></div><div class="rv"><h3>Into the promenade</h3><p>Outdoor ping-pong tables under dedicated sails opposite court-side benches, keeping a clear visual corridor down the palm walk.</p></div></div></div></section>
+<section id="route" data-bg="#ffffff"><i class="w" data-x="3"></i><div class="pan " data-h="0.72"><div class="pin"><h2>The route</h2><div class="strip"><div class="im " data-i="457"></div></div></div></div><i class="w" data-x="97"></i></section>
+<section id="beyond" data-bg="#ffffff"><div class="title"><div class="im fb" data-i="470"></div><h2>Beyond the Path</h2></div><i class="w" data-x="97"></i>
+<div class="wrap plan wideplan"><div class="hold"><div class="st" data-s="62" data-r="60,0,500,707" data-e="0-11" ></div></div><div><h2 class="rv">Interventions</h2><div class="c8"><div class="pop0"><div class="im pop" data-i="487"></div><span>1</span></div><div class="pop0"><div class="im pop" data-i="485"></div><span>2</span></div><div class="pop0"><div class="im pop" data-i="484"></div><span>3</span></div><div class="pop0"><div class="im pop" data-i="86"></div><span>4</span></div><div class="pop0"><div class="im pop" data-i="491"></div><span>5</span></div><div class="pop0"><div class="im pop" data-i="488"></div><span>6</span></div><div class="pop0"><div class="im pop" data-i="486"></div><span>7</span></div><div class="pop0"><div class="im pop" data-i="489"></div><span>8</span></div></div></div></div><i class="w" data-x="3"></i>
+<div class="pan " data-h="0.42"><div class="pin"><div class="sh"><h2>Section 1</h2><div class="im " data-i="495"></div></div><div class="strip"><div class="im " data-i="493"></div></div></div></div><div class="pan " data-h="0.42"><div class="pin"><div class="sh"><h2>Section 2</h2><div class="im " data-i="495"></div></div><div class="strip"><div class="im " data-i="498"></div></div></div></div>
+<div class="flowplan"><div class="st" data-s="72" data-r="-420,0,1590,1360" ></div></div><i class="w" data-x="97"></i></section>
+<section id="making" data-bg="#ffffff"><div class="wrap"><h2 class="rv">Production process</h2><ol class="steps"><li><div class="im pop" data-i="509"></div><h3 class="rv">Design</h3><p class="rv">Architecture and applied arts students</p></li><li><div class="im pop" data-i="508"></div><h3 class="rv">Collect</h3><p class="rv">Campus users</p></li><li><div class="im pop" data-i="510"></div><h3 class="rv">Recycle</h3><p class="rv">Production area team</p></li><li><div class="im pop" data-i="504"></div><h3 class="rv">Fabricate</h3><p class="rv">Applied arts students and volunteers</p></li><li><div class="im pop" data-i="520"></div><h3 class="rv">Assemble</h3><p class="rv">Campus users and volunteers</p></li><li><div class="im pop" data-i="518"></div><h3 class="rv">Deliver</h3><p class="rv">University workers</p></li><li><div class="im pop" data-i="517"></div><h3 class="rv">Install</h3><p class="rv">University workers</p></li><li><div class="im pop" data-i="519"></div><h3 class="rv">Maintain</h3><p class="rv">University workers</p></li></ol></div><i class="w" data-x="3"></i>
+<div class="pan " data-h="0.82"><div class="pin"><div class="strip"><div class="st" data-s="75" data-r="84,79,850,548" ></div></div></div></div><i class="w" data-x="97"></i>
+<div class="wrap"><h2 class="rv">Pixel form and variations</h2></div><div class="pan " data-h="0.4"><div class="pin"><div class="strip"><div class="st" data-s="76" data-r="6,85,964,192" ></div></div></div></div><div class="pan " data-h="0.4"><div class="pin"><div class="strip"><div class="st" data-s="76" data-r="12,372,976,169" ></div></div></div></div><div class="wrap"><p class="lead rv">One repeatable module can rotate, change height, or repeat to form seats, planters, dividers, and shade along the route.</p></div><i class="w" data-x="3"></i>
+<div class="wrap"><h2 class="rv">Materials and applications</h2><ul class="mats"><li><div class="st" data-s="77" data-r="97,132,215,149" data-e="1-2" ></div><h3 class="rv">Recycled textile</h3><p class="rv">Cushions, canopies, scooter separators</p></li><li><div class="st" data-s="77" data-r="386,132,215,149" data-e="0" ></div><h3 class="rv">Mashtal plants</h3><p class="rv">Integrated planters, green buffers, landscaping</p></li><li><div class="st" data-s="77" data-r="680,132,219,149" data-e="6" ></div><h3 class="rv">Photovoltaic panels</h3><p class="rv">Solar panels</p></li><li><div class="st" data-s="77" data-r="95,416,219,151" data-e="3" ></div><h3 class="rv">Recycled plastic</h3><p class="rv">Pixel seating modules, planter bodies</p></li><li><div class="st" data-s="77" data-r="387,415,219,151" data-e="4" ></div><h3 class="rv">Recycled MDF</h3><p class="rv">Seating surfaces, table surfaces, shading canopy slats</p></li><li><div class="st" data-s="77" data-r="679,416,219,151" data-e="5" ></div><h3 class="rv">Recycled metal</h3><p class="rv">Structural frames, shading columns, scooter divider frames</p></li></ul></div><i class="w" data-x="97"></i>
+<div class="wrap"><div class="obj "><div class="im rise" data-i="572"></div><div><h3 class="rv">Nature integrated seating</h3><ul><li><div class="im pop" data-i="576"></div><span>Recycled textile</span></li><li><div class="im pop" data-i="577"></div><span>Mashtal plants</span></li><li><div class="im pop" data-i="578"></div><span>Recycled plastic</span></li></ul></div></div><i class="w" data-x="3"></i><div class="obj f"><div class="im rise" data-i="583"></div><div><h3 class="rv">Scooter station</h3><ul><li><div class="im pop" data-i="587"></div><span>Photovoltaic panels</span></li><li><div class="im pop" data-i="590"></div><span>Recycled metal</span></li><li><div class="im pop" data-i="577"></div><span>Mashtal plants</span></li></ul></div></div><i class="w" data-x="97"></i><div class="obj "><div class="im rise" data-i="592"></div><div><h3 class="rv">Stepped seating</h3><ul><li><div class="im pop" data-i="598"></div><span>Recycled textile</span></li><li><div class="im pop" data-i="596"></div><span>Recycled MDF</span></li></ul></div></div></div><i class="w" data-x="50"></i></section>
+<section id="renders" data-bg="#ffffff"><div class="im fb" data-i="599"></div><div class="g"><div class="row"><div class="im rise" data-i="601" style="flex:1.517 1 0;aspect-ratio:1.517"></div><div class="im rise" data-i="602" style="flex:1.071 1 0;aspect-ratio:1.071"></div></div><div class="row"><div class="im rise" data-i="600" style="flex:1.517 1 0;aspect-ratio:1.517"></div></div><div class="row"><div class="im rise" data-i="603" style="flex:1.326 1 0;aspect-ratio:1.326"></div><div class="im rise" data-i="604" style="flex:1.5 1 0;aspect-ratio:1.5"></div></div><div class="row"><div class="im rise" data-i="605" style="flex:1.256 1 0;aspect-ratio:1.256"></div><div class="im rise" data-i="606" style="flex:0.946 1 0;aspect-ratio:0.946"></div><div class="im rise" data-i="607" style="flex:1.137 1 0;aspect-ratio:1.137"></div></div><div class="row"><div class="im rise" data-i="608" style="flex:2.135 1 0;aspect-ratio:2.135"></div></div><div class="row"><div class="im rise" data-i="609" style="flex:2.095 1 0;aspect-ratio:2.095"></div><div class="im rise" data-i="610" style="flex:1.54 1 0;aspect-ratio:1.54"></div></div></div><div class="im fb" data-i="611"></div></section>
+</main>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,p)=>a+(b-a)*p,out=p=>1-(1-p)**3,io=p=>p*p*(3-2*p);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let SP,SH,SL,vw=0,vh=0,cur=scrollY,last=0,dirty=true;
+const blocks=[],pans=[],texts=[],secs=[];let way=[];
+
+/* ---------- pictures: cut from the sheets when they come near the screen ---------- */
+const sheets=new Map;
+function sheet(n){
+  let s=sheets.get(n);if(s){sheets.delete(n);sheets.set(n,s);return s}
+  s=fetch('img/'+SH[n]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap);
+  s.catch(()=>{sheets.delete(n);setTimeout(wake,2000)});sheets.set(n,s);
+  if(sheets.size>10){const[k,o]=sheets.entries().next().value;sheets.delete(k);setTimeout(()=>o.then(b=>b.close()).catch(()=>{}),4000)}
+  return s;
+}
+function fill(b){
+  if(b.on)return;b.on=true;
+  for(const e of b.els){
+    const q=SP[e.s],c=e.c||[0,0,1,1],sw=q[3]*c[2],sh=q[4]*c[3];
+    sheet(q[0]).then(m=>{
+      if(!b.on)return;
+      const r=Math.min(1,e.cv.offsetWidth*(b.fit||1)*Math.min(devicePixelRatio||1,2)*1.15/sw,4096/sw)||.5;
+      const k=Math.max(r,b.cover?Math.min(1,e.cv.offsetHeight*Math.min(devicePixelRatio||1,2)/sh):0);
+      e.cv.width=Math.max(1,Math.round(sw*k));e.cv.height=Math.max(1,Math.round(sh*k));
+      const x=e.cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(m,q[1]+c[0]*q[3],q[2]+c[1]*q[4],sw,sh,0,0,e.cv.width,e.cv.height);
+    }).catch(()=>{b.on=false});
+  }
+}
+function drop(b){if(!b.on)return;b.on=false;for(const e of b.els)e.cv.width=e.cv.height=1}
+function wake(){for(const b of blocks){const d=Math.max(b.t-cur-vh,cur-b.t-b.h);if(d<vh*1.6)fill(b);else if(d>vh*4)drop(b)}}
+
+function build(){
+  for(const el of $$('.im')){
+    const s=+el.dataset.i,c=el.dataset.c?.split(',').map(Number),cv=document.createElement('canvas'),q=SP[s];
+    cv.width=cv.height=1;el.append(cv);
+    if(!el.style.aspectRatio&&!el.matches('.fb,.cover'))el.style.aspectRatio=(q[3]*(c?c[2]:1))+'/'+(q[4]*(c?c[3]:1));
+    if(el.matches('.fb'))el.style.aspectRatio=q[3]/q[4];
+    blocks.push({el,els:[{s,c,cv}],kind:['rise','pop','fb','cover'].find(k=>el.classList.contains(k)),cover:el.matches('.fb,.cover'),fit:el.closest('.map')?1.8:1});
+  }
+  for(const el of $$('.st')){
+    const r=el.dataset.r.split(',').map(Number),want=el.dataset.e?new Set(el.dataset.e.split(',').flatMap(x=>{const[a,b=a]=x.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i)})):null;
+    const ax=el.dataset.ax&&Object.fromEntries(el.dataset.ax.split(',').map(x=>x.split(':').map(Number)));
+    el.style.aspectRatio=r[2]+'/'+r[3];
+    const els=[];
+    SL[el.dataset.s-1].e.forEach((e,i)=>{
+      const[x,y,w,h]=e.b;
+      if(want?!want.has(i):x+w/2<r[0]||x+w/2>r[0]+r[2]||y+h/2<r[1]||y+h/2>r[1]+r[3])return;
+      const cv=document.createElement('canvas');cv.width=cv.height=1;
+      cv.style.cssText=`left:${(x-r[0])/r[2]*100}%;top:${(y-r[1])/r[3]*100}%;width:${w/r[2]*100}%;height:${h/r[3]*100}%`;
+      el.append(cv);els.push({s:e.s,c:e.c,cv,a:(e.a||[]).filter(a=>a[0]==='en'),i,b:e.b});
+    });
+    // lay the original click-by-click animations end to end, scaled to 0..1
+    const n=Math.max(0,...els.flatMap(e=>e.a.map(a=>a[3])));let t=0;const L=[];
+    for(let q=0;q<=n;q++){const A=els.flatMap(e=>e.a.filter(a=>a[3]===q));if(!A.length)continue;const m=Math.min(...A.map(a=>a[4])),M=Math.max(...A.map(a=>a[4]+a[5]));L[q]=[t,m];t+=(M-m)*(n>2?.75:1)}
+    els.forEach((e,j)=>{e.k=e.a.length?(a=>[a[1],a[2],(L[a[3]][0]+a[4]-L[a[3]][1])/t,a[5]/t])(e.a[0]):[42,0,els.length>1?j/els.length*.6:0,els.length>1?.4:1]});
+    blocks.push({el,els,r,kind:'st',ax,fit:el.closest('.zoom')?1.6:1});
+  }
+  for(const el of $$('.pan'))pans.push({el,pin:$('.pin',el),strip:$('.strip',el),h:+el.dataset.h,b:blocks.find(b=>el.contains(b.el)&&b.el.parentNode.matches('.strip'))});
+  for(const p of pans)p.b.pan=p;
+  for(const el of $$('.rv'))texts.push({el});
+  for(const el of $$('main>section'))secs.push({el,c:el.dataset.bg});
+}
+
+/* ---------- measuring: once per resize, never while scrolling ---------- */
+const topOf=el=>{let y=0;for(let e=el;e;e=e.offsetParent)y+=e.offsetTop;return y};
+function measure(){
+  const w=document.documentElement.clientWidth,h=innerHeight;
+  if(w!==vw||Math.abs(h-vh)>160){vw=w;vh=h}
+  const g=parseFloat(getComputedStyle($('.wrap')).paddingLeft);
+  for(const p of pans){
+    const a=p.b.r?p.b.r[2]/p.b.r[3]:(q=>q[3]/q[4])(SP[p.b.els[0].s]);let sw=p.h*vh*a;
+    p.still=sw<=vw-2*g+2;if(p.still)sw=vw-2*g;
+    p.el.classList.toggle('still',p.still);p.strip.style.width=sw+'px';p.sw=sw;p.d=p.still?0:sw+2*g-vw;
+    p.el.style.height=p.still?'':`calc(100svh + ${p.d*(vw<760?.8:.9)}px)`;p.len=p.d*(vw<760?.8:.9);p.g=g;if(p.still)p.strip.style.transform='';
+  }
+  // sticky boxes report a moved position, so read them unstuck
+  document.body.classList.add('m');
+  const z=$('.zoom');z.t=topOf(z);z.len=z.offsetHeight-vh;
+  for(const p of pans)p.t=topOf(p.el);
+  for(const b of blocks){b.t=b.pan&&!b.pan.still?b.pan.t:topOf(b.el);b.h=b.pan&&!b.pan.still?b.pan.el.offsetHeight:b.el.offsetHeight;b.w=b.el.offsetWidth;if(b.el.closest('.zoom')){b.t=z.t;b.h=z.offsetHeight}if(b.el.id==='axon')b.h=vh*1.9}
+  for(const x of texts){x.t=topOf(x.el)}
+  for(const s of secs){s.t=topOf(s.el);s.h=s.el.offsetHeight}
+  cards.forEach(c=>{c.t=topOf(c.el);c.h=c.el.offsetHeight});
+  way=$$('.w').map(e=>[topOf(e),+e.dataset.x/100*vw,e.offsetHeight]).sort((a,b)=>a[0]-b[0]);
+  document.body.classList.remove('m');
+  const d=Math.min(devicePixelRatio||1,2);lane.width=Math.round(vw*d);lane.height=Math.round(lane.clientHeight*d);lane.d=d;
+  dirty=true;wake();
+}
+
+/* ---------- the scooter lane and the page colour behind everything ---------- */
+const lane=$('#lane'),lx=lane.getContext('2d');
+function road(s){
+  const d=lane.d,H=lane.height/d;lx.setTransform(d,0,0,d,0,0);
+  secs.forEach((q,i)=>{if(q.t-s<H+300&&q.t+q.h-s>-300){lx.fillStyle=q.c;lx.fillRect(0,q.t-s,vw,q.h+2)}});
+  const f=vh*.14;
+  secs.forEach((q,i)=>{const p=secs[i-1],y=q.t-s;if(!p||p.c===q.c||y<-f||y>H+f)return;const g=lx.createLinearGradient(0,y-f,0,y+f);g.addColorStop(0,p.c);g.addColorStop(1,q.c);lx.fillStyle=g;lx.fillRect(0,y-f,vw,2*f)});
+  if(way.length<2)return;
+  const tip=Math.min(s+vh*.7,way.at(-1)[0]),a=Math.max(way[0][0],s-30),b=Math.min(tip,s+H+30);if(b<=a)return;
+  // the lane keeps to one side and only crosses inside the gaps left for it
+  let i=0;const X=y=>{while(i<way.length-1&&way[i+1][0]<=y)i++;while(i>0&&way[i][0]>y)i--;const q=way[i],p=way[i-1]||q;return mix(p[1],q[1],io(cl((y-q[0])/Math.max(vh*.2,q[2]))))};
+  lx.beginPath();for(let y=a;y<=b;y+=3)lx.lineTo(X(y),y-s);lx.lineTo(X(b),b-s);
+  const w=vw<760?6:13;lx.lineCap=lx.lineJoin='round';lx.strokeStyle='#fff';lx.lineWidth=w+5;lx.stroke();lx.strokeStyle='#7a2a2e';lx.lineWidth=w;lx.stroke();
+  if(tip<way.at(-1)[0]){lx.beginPath();lx.arc(X(tip),tip-s,w*.95,0,7);lx.fillStyle='#f3dc93';lx.fill();lx.strokeStyle='#7a2a2e';lx.lineWidth=w*.4;lx.stroke()}
+}
+
+/* ---------- motion ---------- */
+function move(cv,kind,sub,p,u){
+  const s=cv.style;
+  if(kind===22){const q=(1-io(p))*100;s.opacity=p>0?1:0;s.clipPath=sub===8?`inset(0 ${q}% 0 0)`:sub===2?`inset(0 0 0 ${q}%)`:sub===1?`inset(0 0 ${q}% 0)`:`inset(${q}% 0 0 0)`}
+  else if(kind===53){s.opacity=cl(p*1.6);s.transform=`scale(${mix(.4,1,out(p))})`}
+  else if(kind===42){s.opacity=p;s.transform=`translateY(${(1-out(p))*45*u}px)`}
+  else s.opacity=p;
+}
+function tick(s){
+  for(const b of blocks){
+    const y=b.t-s;if(y>vh*1.1||y+b.h<-vh*.1)continue;
+    if(b.kind==='st'){
+      const u=b.w/b.r[2];
+      if(b.el.closest('.zoom'))continue;
+      if(b.pan&&!b.pan.still){
+        const p=b.pan,x=cl(-y/p.len)*p.d;
+        for(const e of b.els){const big=e.b[2]/b.r[2]>.25;if(big){e.cv.style.opacity=1;continue}const ex=(e.b[0]+e.b[2]/2-b.r[0])*u+p.g-x+Math.max(0,y)*.6;const d=e.k[0]===53||e.k[0]===42?.06:0;move(e.cv,e.k[0],e.k[1],calm?1:cl((vw*(.93-d)-ex)/(vw*.16)),u)}
+        continue;
+      }
+      const a=vh*.92,z=Math.min(vh*.42,vh*.93-b.h);let p=cl((a-y)/(a-z));
+      if(b.el.id==='axon')p=cl(.4+s/(vh*.85));if(calm)p=1;
+      if(b.ax){const q=io(p);for(const e of b.els){if(e.i in b.ax)e.cv.style.transform=`translateY(${(1-q)*b.ax[e.i]*u}px)`;else e.cv.style.opacity=cl(q*2-1)}}
+      else for(const e of b.els)move(e.cv,e.k[0],e.k[1],cl((p-e.k[2])/e.k[3]),u);
+    }else if(b.kind==='rise'||b.kind==='pop'){
+      const p=calm?1:cl((vh*.98-y)/(vh*.34)),st=b.els[0].cv.style;
+      if(b.kind==='pop'){st.opacity=cl(p*1.5);st.transform=`scale(${mix(.55,1,out(p))})`}
+      else{st.opacity=cl(p*1.6);st.transform=`translateY(${(1-out(p))*70}px)`}
+    }else if(b.cover&&!calm){const p=cl((vh-y)/(vh+b.h));b.els[0].cv.style.transform=`translateY(${(p-.5)*5}%) scale(1.09)`}
+  }
+  for(const p of pans)if(!p.still&&p.t-s<vh*1.2&&p.t+p.len+vh*1.2>s)p.strip.style.transform=`translate3d(${-cl((s-p.t)/p.len)*p.d}px,0,0)`;
+  for(const x of texts){const y=x.t-s;if(y<vh*1.1&&y>-vh*.5){const p=calm?1:cl((vh*.97-y)/(vh*.2));x.el.style.opacity=p;x.el.style.transform=p<1?`translateY(${(1-out(p))*34}px)`:''}}
+  const z=$('.zoom');
+  if(z.t-s<vh*1.1&&z.t+z.len+vh>s){
+    const p=io(cl((s-z.t)/(z.len*.8))),k0=Math.min(vw,vh)*.94/1414,k1=Math.max(vw/1080,vh*.55/707),k=Math.exp(mix(Math.log(k0),Math.log(k1),p));
+    const fx=mix(617,557,p),fy=mix(368,340,p),[A,B]=$$('.st',z),f=cl((p-.55)/.35);
+    for(const[e,x,y,w]of[[A,-90,-321,1414],[B,0,0,1115]])e.style.transform=`translate(${vw/2+(x-fx)*k}px,${vh/2+(y-fy)*k}px) scale(${w*k/1000})`;
+    A.style.opacity=1-f;B.style.opacity=f;for(const c of $$('canvas',z)){c.style.opacity=1}
+  }
+  $('#cue').style.opacity=1-cl(s/(vh*.2));
+  let on=-1,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.t+c.h/2-s-vh*(vw<760?.68:.5));if(d<bd){bd=d;on=i}});
+  if(bd>vh*.9)on=-1;
+  if(on!==tick.on){tick.on=on;const m=$('.map'),b=$$('b',m);cards.forEach((c,i)=>{c.el.classList.toggle('on',i===on);b[i].classList.toggle('on',i===on)});
+    if(on<0)m.style.transform='';else{const x=parseFloat(b[on].style.left),y=parseFloat(b[on].style.top),k=1.55;m.style.transform=`translate(${cl(50-x*k,100-100*k,0)}%,${cl(50-y*k,100-100*k,0)}%) scale(${k})`;m.style.transformOrigin='0 0'}}
+}
+const cards=$$('.aer li').map(el=>({el}));
+let wk=0;
+function frame(n){
+  const dt=Math.min(60,n-last);last=n;const g=scrollY;
+  if(Math.abs(g-cur)>.3||dirty){cur=calm||Math.abs(g-cur)>vh*3?g:cur+(g-cur)*(1-Math.exp(-dt/90));if(Math.abs(g-cur)<=.3)cur=g;dirty=false;road(g);tick(cur);if(n-wk>120){wk=n;wake()}}
+  requestAnimationFrame(frame);
+}
+fetch('scene.json').then(r=>r.json()).then(d=>{
+  SP=d.sprites;SH=d.sheets;SL=d.slides;build();measure();
+  let q;new ResizeObserver(()=>{clearTimeout(q);q=setTimeout(measure,120)}).observe(document.body);addEventListener('resize',()=>{clearTimeout(q);q=setTimeout(measure,120)});
+  document.fonts?.ready.then(measure);
+  if(location.hash)$(location.hash)?.scrollIntoView();
+  requestAnimationFrame(n=>{last=n;frame(n)});
+}).catch(e=>{console.error(e);$('#cue').textContent='The drawings could not load. Please refresh.'});
+$('#open').onclick=()=>$('#menu').showModal();$('#close').onclick=()=>$('#menu').close();
+for(const a of $$('#menu a'))a.onclick=e=>{e.preventDefault();$('#menu').close();scrollTo(0,topOf($(a.getAttribute('href'))))};
+}
+</script>
+</body>
+</html>
